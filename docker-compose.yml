@@ -1,0 +1,18 @@
+services:
+  longevity:
+    build: .
+    container_name: longevity-tracker
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # Données persistantes sur ton SSD
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    # Limites mémoire raisonnables pour le Pi 4
+    deploy:
+      resources:
+        limits:
+          memory: 256M
